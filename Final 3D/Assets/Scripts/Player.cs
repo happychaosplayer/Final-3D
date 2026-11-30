@@ -46,9 +46,17 @@ public class Player : MonoBehaviour
 
         float horizontal = Input.GetAxis("Horizontal");
         transform.position += horizontal * transform.right * _moveSpeed * Time.deltaTime;
+       
 
         Jump();
 
+        
+        if (_playerRigidbody.linearVelocity.y > 0.1f)
+        {
+            _animator.SetTrigger("isJumping");
+        }
+
+        _animator.SetBool("isWalking", mouseX != 0 || mouseY != 0 || vertical != 0 || horizontal != 0);
 
         // This rotates the ball as you move.
         // You don't need to change this code.
@@ -57,6 +65,8 @@ public class Player : MonoBehaviour
             (vertical * transform.right))
             * _torqueForce
         );
+
+
     }
 
     // ------------------------------------------------------------------------
@@ -67,14 +77,12 @@ public class Player : MonoBehaviour
         if (collision.gameObject.tag == "Ground")
         {
             _isGrounded = true;
-            _ballRigidbody.isKinematic = true;
         }
     }
     private void Jump()
     {
         if (Input.GetKeyDown(KeyCode.Space) && _isGrounded == true)
         {
-            _playerRigidbody.isKinematic = false;
             _playerRigidbody.AddForce(Vector3.up * _jumpSpeed, ForceMode.Impulse);
             _isGrounded = false;
         }
