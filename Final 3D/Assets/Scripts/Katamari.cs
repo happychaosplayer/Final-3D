@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class Katamari : MonoBehaviour
@@ -19,10 +20,9 @@ public class Katamari : MonoBehaviour
     // There's probably a member variable you need to declare in a built-in
     //      Unity method that runs once, before Update starts...
 
-
     // ------------------------------------------------------------------------
 
-    private void Start()
+    private void Awake()
     {
         _sphereTransform = transform.GetChild(0);
     }
@@ -31,14 +31,16 @@ public class Katamari : MonoBehaviour
     {
         // Find the Collectable Component on the object we collided with.
         Collectable collectable = otherCollider.gameObject.GetComponent<Collectable>();
+        if (otherCollider.gameObject.tag.Equals("Ground")) { return; }
         // Modify this if statement to ALSO check and make sure the Collectable
         //      actually exists, since we might collide with other kinds of objects too.
 
-        if(otherCollider.bounds.extents.magnitude <= _katamariCollider.bounds.extents.magnitude && collectable != null) {
+        if (otherCollider.bounds.extents.magnitude <= _katamariCollider.bounds.extents.magnitude && collectable != null) {
             // Grow the SPHERE OBJECT, which should be a CHILD of the Katamari object,
             //      by _radiusGrowAmount.
-            _katamariCollection.Add(collectable);
             _sphereTransform.localScale *= _radiusGrowAmount;
+            _katamariCollection.Add(collectable);
+            
 
             NPC npc = otherCollider.gameObject.GetComponent<NPC>();
             if (npc != null)
@@ -65,6 +67,8 @@ public class Katamari : MonoBehaviour
     {
         // Modify this if statement to ALSO check if we have any entries in our
         //  katamari collection
+        if (collision.gameObject.tag.Equals("Ground")) { return; }
+
         Debug.Log("Collision");
         if (collision.gameObject.tag.Equals("Obstacle") && _katamariCollection.Count > 0)
         {

@@ -1,3 +1,4 @@
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -7,7 +8,7 @@ public class NPC : MonoBehaviour
     [SerializeField] private float _runDistance = 5.0f;
     [SerializeField] private Animator _animator;
     [SerializeField] private NavMeshAgent _navAgent;
-    [SerializeField] private GameObject _explosionVFX;
+    [SerializeField] private ParticleSystem _explosionVFX;
 
     private Transform _playerTransform;
     private bool _wasCaptured;
@@ -62,4 +63,11 @@ public class NPC : MonoBehaviour
     // IF this NPC was previously captured in the Katamari,
     //      then when it collides with something,
     //      it should explode.
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (_wasCaptured == true && _navAgent.enabled == true)
+        {
+            _explosionVFX.Play();
+        }
+    }
 }

@@ -42,12 +42,11 @@ public class Player : MonoBehaviour
         // Code the player's left/right movement and jump using the veritcal
         //      and horizontal input.
         float vertical = Input.GetAxis("Vertical");
-        transform.position += vertical * transform.forward * _moveSpeed * Time.deltaTime;
+        _playerRigidbody.transform.position += vertical * _playerRigidbody.transform.forward * _moveSpeed * Time.deltaTime;
 
         float horizontal = Input.GetAxis("Horizontal");
-        transform.position += horizontal * transform.right * _moveSpeed * Time.deltaTime;
+        _playerRigidbody.transform.position += horizontal * _playerRigidbody.transform.right * _moveSpeed * Time.deltaTime;
        
-
         Jump();
 
         
@@ -85,6 +84,7 @@ public class Player : MonoBehaviour
         {
             _playerRigidbody.AddForce(Vector3.up * _jumpSpeed, ForceMode.Impulse);
             _isGrounded = false;
+
         }
     }
 }

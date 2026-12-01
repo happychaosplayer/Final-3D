@@ -82,6 +82,9 @@ public class GameController : MonoBehaviour
         // Update the final score text in the game over UI.
         int finalScore = _commonPoints + _uncommonPoints + _rarePoints;
         _finalScoreText.text = "Final Score: " + finalScore.ToString();
+        _commonPointsText.text = _commonPoints.ToString();
+        _uncommonPointsText.text = _uncommonPoints.ToString();
+        _rarePointsText.text = _rarePoints.ToString();
     }
 
     // ------------------------------------------------------------------------

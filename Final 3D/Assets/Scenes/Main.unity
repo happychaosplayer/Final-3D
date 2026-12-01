@@ -3542,7 +3542,6 @@ GameObject:
   - component: {fileID: 1407490317}
   - component: {fileID: 1407490318}
   - component: {fileID: 1407490319}
-  - component: {fileID: 1407490320}
   m_Layer: 0
   m_Name: Katamari
   m_TagString: Untagged
@@ -3591,8 +3590,8 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 10
-  m_CollisionDetection: 2
+  m_Constraints: 74
+  m_CollisionDetection: 0
 --- !u!114 &1407490315
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3608,7 +3607,7 @@ MonoBehaviour:
   _equipAudioSource: {fileID: 1407490316}
   _bonkAudioSource: {fileID: 1407490318}
   _unequipAudioSource: {fileID: 1407490317}
-  _radiusGrowAmount: 1.05
+  _radiusGrowAmount: 1.1
   _katamariCollider: {fileID: 1407490319}
   _sphereTransform: {fileID: 1852723653}
 --- !u!82 &1407490316
@@ -3924,27 +3923,6 @@ CapsuleCollider:
   m_Radius: 0.5
   m_Height: 1
   m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!135 &1407490320
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1407490309}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1463613636
 GameObject:
@@ -4769,6 +4747,7 @@ GameObject:
   - component: {fileID: 1852723653}
   - component: {fileID: 1852723656}
   - component: {fileID: 1852723655}
+  - component: {fileID: 1852723657}
   m_Layer: 0
   m_Name: Sphere
   m_TagString: Untagged
@@ -4848,6 +4827,27 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1852723652}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!135 &1852723657
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1852723652}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.5
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1872724887
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6164,14 +6164,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5292373886720109368}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+  m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: -0, y: 0, z: 0}
   m_LocalScale: {x: 39.999996, y: 39.999996, z: 39.999996}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1885618984734815174}
   m_Father: {fileID: 7777780150010006645}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!114 &6080396321945879135
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6214,13 +6214,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6885958439693808039}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+  m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: -0, y: 0, z: 0}
   m_LocalScale: {x: 39.999996, y: 39.999996, z: 39.999996}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7777780150010006645}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!1 &6885958439693808039
 GameObject:
   m_ObjectHideFlags: 0
@@ -6369,7 +6369,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 2
+  m_CollisionDetection: 0
 --- !u!136 &7777780150010006648
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -6392,7 +6392,7 @@ CapsuleCollider:
   m_Radius: 0.5
   m_Height: 1
   m_Direction: 1
-  m_Center: {x: 0, y: 0.46, z: 0}
+  m_Center: {x: 0, y: 0.48, z: 0}
 --- !u!4 &8441510213488159696
 Transform:
   m_ObjectHideFlags: 0
